@@ -11,16 +11,18 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.example.veterinaria_ad.Widgets.Buscar;
 import com.example.veterinaria_ad.Widgets.Listar;
 import com.example.veterinaria_ad.Widgets.Registro;
 
 public class MainActivity extends AppCompatActivity {
 
-    Button btnListar, btnRegistrar;
+    Button btnListar, btnRegistrar, btnBuscar;
 
     public void loadUI() {
         btnListar = findViewById(R.id.btnListar);
         btnRegistrar = findViewById(R.id.btnRegistrar);
+        btnBuscar = findViewById(R.id.btnBuscar);
     }
 
     @Override
@@ -48,6 +50,14 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(getApplicationContext(), Registro.class);
+                startActivity(intent);
+            }
+        });
+
+        btnBuscar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getApplicationContext(), Buscar.class);
                 startActivity(intent);
             }
         });
